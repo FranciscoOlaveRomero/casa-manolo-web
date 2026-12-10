@@ -128,7 +128,7 @@
   .cocina{background:var(--night);color:var(--cream)}
   .cocina .eyebrow{color:var(--gold)}
   .cocina .rule{background:var(--gold)}
-  .dishes{display:grid;gap:1.25rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
+  .dishes{display:grid;gap:1.25rem;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:start;margin:0;padding:0;list-style:none}
   .dishes figure{margin:0;padding:0;border:0}
   .dishes img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s}
   .dishes .ph{overflow:hidden}
@@ -240,8 +240,6 @@
       <hr class="rule">
       <ul class="dishes">
         <li><figure><div class="ph"><img src="img/brochetas.jpg" width="720" height="960" loading="lazy" alt="" ></div><figcaption data-i18n="dish1">Brochetas de langostinos</figcaption></figure></li>
-        <li><figure><div class="ph"><img src="img/tostas.jpg" width="720" height="960" loading="lazy" alt=""></div><figcaption data-i18n="dish2">Tostas</figcaption></figure></li>
-        <li><figure><div class="ph"><img src="img/tarta.jpg" width="720" height="960" loading="lazy" alt=""></div><figcaption data-i18n="dish3">Tarta de chocolate</figcaption></figure></li>
       </ul>
     </div>
   </section>
