@@ -21,7 +21,7 @@
     --gold:#c9a45c;       /* solo decorativo / texto grande sobre oscuro */
     --gold-ink:#7a5a1c;   /* dorado legible sobre claro */
     --line:#e6dccb;
-    --focus:#2f6fdf;
+    --focus:#a8823a;
     --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
     --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
@@ -32,7 +32,11 @@
   @supports (overflow:clip){html{overflow-x:clip}}
   body{overflow-x:hidden;margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.7;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
   a{color:var(--gold-ink);text-underline-offset:.2em}
-  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+  *{-webkit-tap-highlight-color:transparent}
+  :focus{outline:none}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+  img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  ::selection{background:rgba(201,164,92,.35);color:inherit}
   .skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.75rem 1rem;z-index:20}
   .skip:focus{left:1rem;top:1rem}
   .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
@@ -150,7 +154,7 @@
   #lang-list{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:12.5rem;margin:0;padding:.35rem 0;list-style:none;background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.28)}
   #lang-list li{display:flex;align-items:center;gap:.75rem;min-height:44px;padding:0 1rem;font-size:.95rem;color:var(--ink);cursor:pointer}
   #lang-list li:hover,#lang-list li:focus{background:var(--cream);outline:none}
-  #lang-list li:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+  #lang-list li:focus-visible{outline:none;background:var(--cream);box-shadow:inset 3px 0 0 var(--gold)}
   #lang-list li[aria-selected="true"]{font-weight:600}
   #lang-list li[aria-selected="true"]::after{content:"✓";margin-left:auto;color:var(--gold-ink)}
   header.site nav{order:3}
