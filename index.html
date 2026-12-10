@@ -48,18 +48,19 @@
   nav a:hover{border-bottom-color:var(--gold)}
 
   /* Portada */
-  .hero{position:relative;background:
-      radial-gradient(ellipse at 70% 20%,rgba(201,164,92,.16),transparent 55%),
-      radial-gradient(ellipse at 10% 90%,rgba(201,164,92,.08),transparent 50%),
-      var(--night);
+  .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--night);
     color:var(--cream);min-height:min(92vh,48rem);display:flex;align-items:center;text-align:center;padding:8rem 0 5rem}
+  .hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+      linear-gradient(180deg,rgba(20,32,27,.85) 0%,rgba(20,32,27,.45) 30%,rgba(20,32,27,.5) 65%,rgba(20,32,27,.95) 100%),
+      radial-gradient(ellipse at 50% 50%,rgba(20,32,27,.55),rgba(20,32,27,.15) 75%)}
   .hero .wrap{max-width:46rem}
   .hero .eyebrow{color:var(--gold)}
-  .hero h1{font-size:clamp(3.4rem,12vw,6.5rem);font-weight:500;letter-spacing:.01em}
+  .hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45);font-size:clamp(3.4rem,12vw,6.5rem);font-weight:500;letter-spacing:.01em}
   .hero h1 span{display:block;font-style:italic;font-size:.42em;color:var(--gold);margin-top:.6rem;letter-spacing:.06em}
   .ornament{display:flex;align-items:center;justify-content:center;gap:1rem;margin:2rem auto;color:var(--gold)}
   .ornament::before,.ornament::after{content:"";height:1px;width:4rem;background:currentColor;opacity:.7}
-  .hero p.lead{font-size:1.15rem;color:#e7e0d2;max-width:34rem;margin:0 auto 2.5rem}
+  .hero p.lead{font-size:1.15rem;color:#f1ebdf;text-shadow:0 1px 12px rgba(0,0,0,.6);max-width:34rem;margin:0 auto 2.5rem}
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 2rem;font-size:.85rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);transition:background .2s,color .2s}
   .btn.light{color:var(--cream)}
   .btn.light:hover{background:var(--gold);color:var(--night)}
@@ -118,6 +119,23 @@
   footer a{color:var(--gold)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+
+  /* La casa */
+  .casa-img{margin:0;position:relative}
+  .casa-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;outline:1px solid var(--gold);outline-offset:8px;box-shadow:0 18px 40px rgba(20,32,27,.18)}
+  .casa-text p:not(.eyebrow){color:var(--muted);font-size:1.1rem;max-width:34rem}
+  /* Cocina */
+  .cocina{background:var(--night);color:var(--cream)}
+  .cocina .eyebrow{color:var(--gold)}
+  .cocina .rule{background:var(--gold)}
+  .dishes{display:grid;gap:1.25rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
+  .dishes figure{margin:0;padding:0;border:0}
+  .dishes img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s}
+  .dishes .ph{overflow:hidden}
+  .dishes li:hover img{transform:scale(1.04)}
+  .dishes figcaption{margin-top:.85rem;font-family:var(--serif);font-size:1.35rem;font-style:italic;letter-spacing:0;text-transform:none;color:var(--cream)}
+  @media (max-width:51.99rem){.dishes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem}.dishes li{scroll-snap-align:start}.dishes img{aspect-ratio:4/5}nav li.nav-casa{display:none}}
+  @media (prefers-reduced-motion:reduce){.dishes img{transition:none}.dishes li:hover img{transform:none}}
   /* Selector de idioma */
   .lang{position:relative;order:2}
   #lang-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .85rem;background:rgba(20,32,27,.6);color:var(--cream);font:500 .85rem/1 var(--sans);letter-spacing:.06em;border:1px solid rgba(201,164,92,.7);border-radius:2px;cursor:pointer}
@@ -169,6 +187,7 @@
     </div>
     <nav data-i18n-aria="navLabel" aria-label="Principal">
       <ul>
+        <li class="nav-casa"><a href="#casa" data-i18n="navCasa">La casa</a></li>
         <li><a href="#horario" data-i18n="navHours">Horario</a></li>
         <li><a href="#llegar" data-i18n="navDir">Cómo llegar</a></li>
         <li><a href="#resenas" data-i18n="navRev">Reseñas</a></li>
@@ -179,6 +198,10 @@
 
 <main id="contenido">
   <div class="hero" id="inicio">
+    <picture>
+      <source media="(max-width: 600px)" srcset="img/patio-movil.jpg">
+      <img class="hero-bg" src="img/patio.jpg" alt="" fetchpriority="high">
+    </picture>
     <div class="wrap">
       <p class="eyebrow" data-i18n="heroEyebrow">Taberna · Chipiona</p>
       <h1>Casa Manolo<span>Peña El Chusco</span></h1>
@@ -195,6 +218,33 @@
       <li><strong>10–20 €</strong><span data-i18n="factPrice">Por persona</span></li>
     </ul>
   </div>
+
+  <section id="casa" aria-labelledby="t-casa">
+    <div class="wrap two">
+      <figure class="casa-img">
+        <img src="img/salon.jpg" width="960" height="720" loading="lazy" data-i18n-alt="altSalon" alt="Salón de Casa Manolo con el rótulo dorado y las paredes llenas de cuadros">
+      </figure>
+      <div class="casa-text">
+        <p class="eyebrow" data-i18n="casaEyebrow">La casa</p>
+        <h2 id="t-casa" data-i18n="casaTitle">Una taberna con alma</h2>
+        <hr class="rule">
+        <p data-i18n="casaText">Banderines de colores en el patio, paredes llenas de cuadros y fotos antiguas, y exposiciones. Un sitio para comer sin prisa y alargar la sobremesa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cocina" class="cocina" aria-labelledby="t-cocina">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="cocinaEyebrow">De la cocina</p>
+      <h2 id="t-cocina" data-i18n="cocinaTitle">Para compartir en la mesa</h2>
+      <hr class="rule">
+      <ul class="dishes">
+        <li><figure><div class="ph"><img src="img/brochetas.jpg" width="720" height="960" loading="lazy" alt="" ></div><figcaption data-i18n="dish1">Brochetas de langostinos</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="img/tostas.jpg" width="720" height="960" loading="lazy" alt=""></div><figcaption data-i18n="dish2">Tostas</figcaption></figure></li>
+        <li><figure><div class="ph"><img src="img/tarta.jpg" width="720" height="960" loading="lazy" alt=""></div><figcaption data-i18n="dish3">Tarta de chocolate</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
 
   <section id="horario" class="alt" aria-labelledby="t-horario">
     <div class="wrap two">
@@ -280,84 +330,84 @@
 (function(){
   var T = {
     es:{docTitle:"Casa Manolo · Peña El Chusco · Taberna en Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Taberna con patio en C. Padre Lerchundi 13, Chipiona (Cádiz).",
-      skip:"Saltar al contenido",lang:"Idioma",navLabel:"Principal",navHours:"Horario",navDir:"Cómo llegar",navRev:"Reseñas",
+      skip:"Saltar al contenido",lang:"Idioma",navLabel:"Principal",navCasa:"La casa",navHours:"Horario",navDir:"Cómo llegar",navRev:"Reseñas",
       heroEyebrow:"Taberna · Chipiona",heroLead:"Cocina de siempre, un patio con encanto y exposiciones, en pleno centro de Chipiona.",heroCta:"Cómo llegar",
       factsLabel:"Datos rápidos",factRating:"4,5 / 5",factReviews:"1.105 reseñas en Google",factOpenVal:"Desde las 13:00",factOpenLbl:"Apertura",factPrice:"Por persona",
       hoursEyebrow:"Visítanos",hoursTitle:"Horario",hoursText:"Los fines de semana la casa se llena. Si buscas mesa tranquila, ven temprano: entre las 13:30 y las 14:00 suele haber sitio.",
       hoursOpen:"Apertura",hoursClose:"Cierre",hoursRest:"Día de descanso",pending:"Pendiente",hoursNote:"Servimos en el local y a domicilio.",
-      dirEyebrow:"Dónde estamos",dirTitle:"Cómo llegar",dirBtn:"Abrir ruta en Google Maps",mapHelp:"Ver el mapa en grande en Google Maps",osm:"Colaboradores de OpenStreetMap",mapTitle:"Mapa con la ubicación de Casa Manolo en C. Padre Lerchundi 13, Chipiona",
+      dirEyebrow:"Dónde estamos",dirTitle:"Cómo llegar",dirBtn:"Abrir ruta en Google Maps",mapHelp:"Ver el mapa en grande en Google Maps",osm:"Colaboradores de OpenStreetMap",casaEyebrow:"La casa",casaTitle:"Una taberna con alma",casaText:"Banderines de colores en el patio, paredes llenas de cuadros y fotos antiguas, y exposiciones. Un sitio para comer sin prisa y alargar la sobremesa.",altSalon:"Salón de Casa Manolo con el rótulo dorado y las paredes llenas de cuadros",cocinaEyebrow:"De la cocina",cocinaTitle:"Para compartir en la mesa",dish1:"Brochetas de langostinos",dish2:"Tostas",dish3:"Tarta de chocolate",mapTitle:"Mapa con la ubicación de Casa Manolo en C. Padre Lerchundi 13, Chipiona",
       revEyebrow:"Opiniones",revTitle:"Lo que dicen nuestros clientes",ratingBig:"4,5",revAvg:"Media de 1.105 reseñas en Google",
       q1:"«El servicio, atención y trato de los camareros es impecable. El local y el patio, encantadores.»",
       q2:"«La comida riquísima y los precios acordes.»",
       q3:"«Buen ambiente, buen trato, buena comida y, sobre todo, muy buena atención.»",
       guest:"Cliente",via:"Google",revMore:"Leer todas las reseñas en Google"},
     en:{docTitle:"Casa Manolo · Peña El Chusco · Tavern in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Tavern with a patio at C. Padre Lerchundi 13, Chipiona (Cádiz), Spain.",
-      skip:"Skip to content",lang:"Language",navLabel:"Main",navHours:"Opening hours",navDir:"Getting here",navRev:"Reviews",
+      skip:"Skip to content",lang:"Language",navLabel:"Main",navCasa:"The house",navHours:"Opening hours",navDir:"Getting here",navRev:"Reviews",
       heroEyebrow:"Tavern · Chipiona",heroLead:"Traditional cooking, a charming patio and exhibitions, right in the centre of Chipiona.",heroCta:"Getting here",
       factsLabel:"Key facts",factRating:"4.5 / 5",factReviews:"1,105 Google reviews",factOpenVal:"From 13:00",factOpenLbl:"Opening time",factPrice:"Per person",
       hoursEyebrow:"Visit us",hoursTitle:"Opening hours",hoursText:"It gets busy at weekends. For a quiet table, come early: between 13:30 and 14:00 there is usually room.",
       hoursOpen:"Opens",hoursClose:"Closes",hoursRest:"Closing day",pending:"To be confirmed",hoursNote:"Eat in, or order for home delivery.",
-      dirEyebrow:"Where we are",dirTitle:"Getting here",dirBtn:"Get directions on Google Maps",mapHelp:"Open the full map in Google Maps",osm:"OpenStreetMap contributors",mapTitle:"Map showing Casa Manolo at C. Padre Lerchundi 13, Chipiona",
+      dirEyebrow:"Where we are",dirTitle:"Getting here",dirBtn:"Get directions on Google Maps",mapHelp:"Open the full map in Google Maps",osm:"OpenStreetMap contributors",casaEyebrow:"The house",casaTitle:"A tavern with soul",casaText:"Colourful bunting in the patio, walls covered in paintings and old photographs, and exhibitions. A place to eat without hurry and linger at the table.",altSalon:"Dining room at Casa Manolo with the gold sign and walls full of pictures",cocinaEyebrow:"From the kitchen",cocinaTitle:"Made for sharing",dish1:"Prawn skewers",dish2:"Toasts",dish3:"Chocolate cake",mapTitle:"Map showing Casa Manolo at C. Padre Lerchundi 13, Chipiona",
       revEyebrow:"Reviews",revTitle:"What our guests say",ratingBig:"4.5",revAvg:"Average of 1,105 Google reviews",
       q1:"“The service, attention and treatment from the waiters is impeccable. The place and the patio are lovely.”",
       q2:"“Delicious food and fair prices.”",
       q3:"“Good atmosphere, friendly staff, good food and, above all, very good service.”",
       guest:"Guest",via:"Google · translated from Spanish",revMore:"Read all reviews on Google"},
     fr:{docTitle:"Casa Manolo · Peña El Chusco · Taverne à Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Taverne avec patio, C. Padre Lerchundi 13, Chipiona (Cadix).",
-      skip:"Aller au contenu",lang:"Langue",navLabel:"Principale",navHours:"Horaires",navDir:"Accès",navRev:"Avis",
+      skip:"Aller au contenu",lang:"Langue",navLabel:"Principale",navCasa:"La maison",navHours:"Horaires",navDir:"Accès",navRev:"Avis",
       heroEyebrow:"Taverne · Chipiona",heroLead:"Une cuisine traditionnelle, un patio plein de charme et des expositions, en plein centre de Chipiona.",heroCta:"Comment venir",
       factsLabel:"En bref",factRating:"4,5 / 5",factReviews:"1 105 avis sur Google",factOpenVal:"Dès 13 h",factOpenLbl:"Ouverture",factPrice:"Par personne",
       hoursEyebrow:"Venez nous voir",hoursTitle:"Horaires",hoursText:"Le week-end, il y a beaucoup de monde. Pour une table tranquille, venez tôt : entre 13 h 30 et 14 h, il y a généralement de la place.",
       hoursOpen:"Ouverture",hoursClose:"Fermeture",hoursRest:"Jour de fermeture",pending:"À confirmer",hoursNote:"Sur place ou en livraison à domicile.",
-      dirEyebrow:"Où nous trouver",dirTitle:"Comment venir",dirBtn:"Itinéraire sur Google Maps",mapHelp:"Voir le plan en grand sur Google Maps",osm:"Contributeurs d’OpenStreetMap",mapTitle:"Carte indiquant Casa Manolo, C. Padre Lerchundi 13, Chipiona",
+      dirEyebrow:"Où nous trouver",dirTitle:"Comment venir",dirBtn:"Itinéraire sur Google Maps",mapHelp:"Voir le plan en grand sur Google Maps",osm:"Contributeurs d’OpenStreetMap",casaEyebrow:"La maison",casaTitle:"Une taverne qui a une âme",casaText:"Des fanions colorés dans le patio, des murs couverts de tableaux et de vieilles photos, et des expositions. Un endroit pour manger sans se presser et prolonger la conversation.",altSalon:"Salle de Casa Manolo avec l’enseigne dorée et des murs couverts de tableaux",cocinaEyebrow:"De la cuisine",cocinaTitle:"À partager à table",dish1:"Brochettes de crevettes",dish2:"Tartines",dish3:"Gâteau au chocolat",mapTitle:"Carte indiquant Casa Manolo, C. Padre Lerchundi 13, Chipiona",
       revEyebrow:"Avis",revTitle:"Ce que disent nos clients",ratingBig:"4,5",revAvg:"Moyenne de 1 105 avis sur Google",
       q1:"« Le service, l’attention et l’accueil des serveurs sont impeccables. Le lieu et le patio sont charmants. »",
       q2:"« Une cuisine délicieuse et des prix raisonnables. »",
       q3:"« Bonne ambiance, bon accueil, bonne cuisine et, surtout, un très bon service. »",
       guest:"Client",via:"Google · traduit de l’espagnol",revMore:"Lire tous les avis sur Google"},
     de:{docTitle:"Casa Manolo · Peña El Chusco · Taverne in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Taverne mit Innenhof, C. Padre Lerchundi 13, Chipiona (Cádiz).",
-      skip:"Zum Inhalt springen",lang:"Sprache",navLabel:"Hauptmenü",navHours:"Öffnungszeiten",navDir:"Anfahrt",navRev:"Bewertungen",
+      skip:"Zum Inhalt springen",lang:"Sprache",navLabel:"Hauptmenü",navCasa:"Das Haus",navHours:"Öffnungszeiten",navDir:"Anfahrt",navRev:"Bewertungen",
       heroEyebrow:"Taverne · Chipiona",heroLead:"Traditionelle Küche, ein charmanter Innenhof und Ausstellungen, mitten im Zentrum von Chipiona.",heroCta:"Anfahrt",
       factsLabel:"Auf einen Blick",factRating:"4,5 / 5",factReviews:"1.105 Google-Bewertungen",factOpenVal:"Ab 13:00 Uhr",factOpenLbl:"Öffnung",factPrice:"Pro Person",
       hoursEyebrow:"Besuchen Sie uns",hoursTitle:"Öffnungszeiten",hoursText:"Am Wochenende ist es oft voll. Für einen ruhigen Tisch kommen Sie am besten früh: Zwischen 13:30 und 14:00 Uhr ist meist noch Platz.",
       hoursOpen:"Öffnet",hoursClose:"Schließt",hoursRest:"Ruhetag",pending:"Folgt",hoursNote:"Vor Ort essen oder nach Hause liefern lassen.",
-      dirEyebrow:"So finden Sie uns",dirTitle:"Anfahrt",dirBtn:"Route in Google Maps öffnen",mapHelp:"Große Karte in Google Maps öffnen",osm:"OpenStreetMap-Mitwirkende",mapTitle:"Karte mit dem Standort von Casa Manolo, C. Padre Lerchundi 13, Chipiona",
+      dirEyebrow:"So finden Sie uns",dirTitle:"Anfahrt",dirBtn:"Route in Google Maps öffnen",mapHelp:"Große Karte in Google Maps öffnen",osm:"OpenStreetMap-Mitwirkende",casaEyebrow:"Das Haus",casaTitle:"Eine Taverne mit Seele",casaText:"Bunte Wimpel im Innenhof, Wände voller Bilder und alter Fotos und dazu Ausstellungen. Ein Ort, um in Ruhe zu essen und noch lange sitzen zu bleiben.",altSalon:"Gastraum von Casa Manolo mit goldenem Schild und Wänden voller Bilder",cocinaEyebrow:"Aus der Küche",cocinaTitle:"Zum Teilen am Tisch",dish1:"Garnelenspieße",dish2:"Belegte Brote",dish3:"Schokoladenkuchen",mapTitle:"Karte mit dem Standort von Casa Manolo, C. Padre Lerchundi 13, Chipiona",
       revEyebrow:"Bewertungen",revTitle:"Das sagen unsere Gäste",ratingBig:"4,5",revAvg:"Durchschnitt aus 1.105 Google-Bewertungen",
       q1:"„Service, Aufmerksamkeit und Umgang der Kellner sind tadellos. Das Lokal und der Innenhof sind bezaubernd.“",
       q2:"„Sehr leckeres Essen und angemessene Preise.“",
       q3:"„Gute Stimmung, freundlicher Umgang, gutes Essen und vor allem sehr guter Service.“",
       guest:"Gast",via:"Google · aus dem Spanischen übersetzt",revMore:"Alle Bewertungen auf Google lesen"},
     it:{docTitle:"Casa Manolo · Peña El Chusco · Taverna a Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Taverna con patio in C. Padre Lerchundi 13, Chipiona (Cadice).",
-      skip:"Vai al contenuto",lang:"Lingua",navLabel:"Principale",navHours:"Orari",navDir:"Come arrivare",navRev:"Recensioni",
+      skip:"Vai al contenuto",lang:"Lingua",navLabel:"Principale",navCasa:"La casa",navHours:"Orari",navDir:"Come arrivare",navRev:"Recensioni",
       heroEyebrow:"Taverna · Chipiona",heroLead:"Cucina tradizionale, un patio incantevole e mostre, nel pieno centro di Chipiona.",heroCta:"Come arrivare",
       factsLabel:"In breve",factRating:"4,5 / 5",factReviews:"1.105 recensioni su Google",factOpenVal:"Dalle 13:00",factOpenLbl:"Apertura",factPrice:"A persona",
       hoursEyebrow:"Vieni a trovarci",hoursTitle:"Orari",hoursText:"Nel fine settimana il locale si riempie. Per un tavolo tranquillo, vieni presto: tra le 13:30 e le 14:00 di solito c’è posto.",
       hoursOpen:"Apertura",hoursClose:"Chiusura",hoursRest:"Giorno di riposo",pending:"Da confermare",hoursNote:"Si mangia sul posto o con consegna a domicilio.",
-      dirEyebrow:"Dove siamo",dirTitle:"Come arrivare",dirBtn:"Apri il percorso su Google Maps",mapHelp:"Apri la mappa grande su Google Maps",osm:"Collaboratori di OpenStreetMap",mapTitle:"Mappa con la posizione di Casa Manolo, C. Padre Lerchundi 13, Chipiona",
+      dirEyebrow:"Dove siamo",dirTitle:"Come arrivare",dirBtn:"Apri il percorso su Google Maps",mapHelp:"Apri la mappa grande su Google Maps",osm:"Collaboratori di OpenStreetMap",casaEyebrow:"La casa",casaTitle:"Una taverna con l’anima",casaText:"Bandierine colorate nel patio, pareti piene di quadri e vecchie foto, e mostre. Un posto dove mangiare senza fretta e restare a chiacchierare.",altSalon:"Sala di Casa Manolo con l’insegna dorata e le pareti piene di quadri",cocinaEyebrow:"Dalla cucina",cocinaTitle:"Da condividere a tavola",dish1:"Spiedini di gamberi",dish2:"Bruschette",dish3:"Torta al cioccolato",mapTitle:"Mappa con la posizione di Casa Manolo, C. Padre Lerchundi 13, Chipiona",
       revEyebrow:"Recensioni",revTitle:"Cosa dicono i nostri clienti",ratingBig:"4,5",revAvg:"Media di 1.105 recensioni su Google",
       q1:"«Il servizio, l’attenzione e la cortesia dei camerieri sono impeccabili. Il locale e il patio sono incantevoli.»",
       q2:"«Cibo buonissimo e prezzi giusti.»",
       q3:"«Bell’ambiente, trattamento cordiale, buon cibo e soprattutto un servizio ottimo.»",
       guest:"Cliente",via:"Google · tradotto dallo spagnolo",revMore:"Leggi tutte le recensioni su Google"},
     pt:{docTitle:"Casa Manolo · Peña El Chusco · Taberna em Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Taberna com pátio na C. Padre Lerchundi 13, Chipiona (Cádis).",
-      skip:"Saltar para o conteúdo",lang:"Idioma",navLabel:"Principal",navHours:"Horário",navDir:"Como chegar",navRev:"Avaliações",
+      skip:"Saltar para o conteúdo",lang:"Idioma",navLabel:"Principal",navCasa:"A casa",navHours:"Horário",navDir:"Como chegar",navRev:"Avaliações",
       heroEyebrow:"Taberna · Chipiona",heroLead:"Cozinha tradicional, um pátio encantador e exposições, em pleno centro de Chipiona.",heroCta:"Como chegar",
       factsLabel:"Em resumo",factRating:"4,5 / 5",factReviews:"1105 avaliações no Google",factOpenVal:"A partir das 13:00",factOpenLbl:"Abertura",factPrice:"Por pessoa",
       hoursEyebrow:"Visite-nos",hoursTitle:"Horário",hoursText:"Aos fins de semana enche bastante. Para uma mesa tranquila, venha cedo: entre as 13:30 e as 14:00 costuma haver lugar.",
       hoursOpen:"Abertura",hoursClose:"Encerramento",hoursRest:"Dia de descanso",pending:"Por confirmar",hoursNote:"Para comer no local ou com entrega ao domicílio.",
-      dirEyebrow:"Onde estamos",dirTitle:"Como chegar",dirBtn:"Abrir percurso no Google Maps",mapHelp:"Ver o mapa em grande no Google Maps",osm:"Colaboradores do OpenStreetMap",mapTitle:"Mapa com a localização da Casa Manolo, C. Padre Lerchundi 13, Chipiona",
+      dirEyebrow:"Onde estamos",dirTitle:"Como chegar",dirBtn:"Abrir percurso no Google Maps",mapHelp:"Ver o mapa em grande no Google Maps",osm:"Colaboradores do OpenStreetMap",casaEyebrow:"A casa",casaTitle:"Uma taberna com alma",casaText:"Bandeirinhas coloridas no pátio, paredes cheias de quadros e fotografias antigas, e exposições. Um sítio para comer sem pressa e prolongar a conversa à mesa.",altSalon:"Sala da Casa Manolo com o letreiro dourado e paredes cheias de quadros",cocinaEyebrow:"Da cozinha",cocinaTitle:"Para partilhar à mesa",dish1:"Espetadas de camarão",dish2:"Tostas",dish3:"Bolo de chocolate",mapTitle:"Mapa com a localização da Casa Manolo, C. Padre Lerchundi 13, Chipiona",
       revEyebrow:"Avaliações",revTitle:"O que dizem os nossos clientes",ratingBig:"4,5",revAvg:"Média de 1105 avaliações no Google",
       q1:"«O serviço, a atenção e a simpatia dos empregados de mesa são impecáveis. O espaço e o pátio são encantadores.»",
       q2:"«A comida é deliciosa e os preços são justos.»",
       q3:"«Bom ambiente, boa simpatia, boa comida e, sobretudo, muito bom atendimento.»",
       guest:"Cliente",via:"Google · traduzido do espanhol",revMore:"Ler todas as avaliações no Google"},
     nl:{docTitle:"Casa Manolo · Peña El Chusco · Taverne in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Taverne met patio, C. Padre Lerchundi 13, Chipiona (Cádiz).",
-      skip:"Naar de inhoud",lang:"Taal",navLabel:"Hoofdmenu",navHours:"Openingstijden",navDir:"Route",navRev:"Recensies",
+      skip:"Naar de inhoud",lang:"Taal",navLabel:"Hoofdmenu",navCasa:"Het huis",navHours:"Openingstijden",navDir:"Route",navRev:"Recensies",
       heroEyebrow:"Taverne · Chipiona",heroLead:"Traditionele keuken, een sfeervolle patio en exposities, midden in het centrum van Chipiona.",heroCta:"Route",
       factsLabel:"In het kort",factRating:"4,5 / 5",factReviews:"1.105 Google-recensies",factOpenVal:"Vanaf 13:00 uur",factOpenLbl:"Opening",factPrice:"Per persoon",
       hoursEyebrow:"Kom langs",hoursTitle:"Openingstijden",hoursText:"In het weekend is het vaak druk. Wil je een rustig tafeltje, kom dan vroeg: tussen 13:30 en 14:00 uur is er meestal plek.",
       hoursOpen:"Open vanaf",hoursClose:"Sluiting",hoursRest:"Rustdag",pending:"Volgt nog",hoursNote:"Ter plaatse eten of thuis laten bezorgen.",
-      dirEyebrow:"Waar vind je ons",dirTitle:"Route",dirBtn:"Route openen in Google Maps",mapHelp:"Grote kaart openen in Google Maps",osm:"OpenStreetMap-bijdragers",mapTitle:"Kaart met de locatie van Casa Manolo, C. Padre Lerchundi 13, Chipiona",
+      dirEyebrow:"Waar vind je ons",dirTitle:"Route",dirBtn:"Route openen in Google Maps",mapHelp:"Grote kaart openen in Google Maps",osm:"OpenStreetMap-bijdragers",casaEyebrow:"Het huis",casaTitle:"Een taverne met ziel",casaText:"Kleurige vlaggetjes op de patio, muren vol schilderijen en oude foto’s, en exposities. Een plek om rustig te eten en nog lang na te tafelen.",altSalon:"Eetzaal van Casa Manolo met het gouden bord en muren vol schilderijen",cocinaEyebrow:"Uit de keuken",cocinaTitle:"Om samen te delen",dish1:"Garnalenspiesjes",dish2:"Toastjes",dish3:"Chocoladetaart",mapTitle:"Kaart met de locatie van Casa Manolo, C. Padre Lerchundi 13, Chipiona",
       revEyebrow:"Recensies",revTitle:"Wat onze gasten zeggen",ratingBig:"4,5",revAvg:"Gemiddelde van 1.105 Google-recensies",
       q1:"„De bediening, aandacht en vriendelijkheid van de obers zijn onberispelijk. De zaak en de patio zijn prachtig.”",
       q2:"„Heerlijk eten en eerlijke prijzen.”",
