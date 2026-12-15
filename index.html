@@ -10,9 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/logo-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="img/logo-64.png">
 <link rel="apple-touch-icon" href="img/logo-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
     --night:#14201b;      /* verde muy oscuro */
@@ -121,6 +119,12 @@
   .map{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--line)}
   .map-frame.live .map-link{visibility:hidden}
   .map-help{margin:.75rem 0 0;font-size:.95rem}
+  .map-consent{position:absolute;left:50%;top:1rem;transform:translateX(-50%);width:min(22rem,calc(100% - 2rem));background:rgba(255,253,248,.96);border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,32,27,.18);padding:.9rem 1rem;text-align:center;z-index:2}
+  .map-consent[hidden],.map-frame.live .map-consent{display:none}
+  .map-load{font:600 .85rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--night);color:var(--cream);border:0;padding:.8rem 1.1rem;min-height:44px;cursor:pointer}
+  .map-load:hover{color:var(--gold)}
+  .map-note{display:block;margin-top:.5rem;font-size:.8rem;line-height:1.45;color:var(--muted)}
+  .legal-links{margin-top:1.25rem!important;font-size:.85rem!important}
   .map-frame:not(.live) + .map-help{display:none}
 
   /* Reseñas */
@@ -341,6 +345,10 @@
             <span class="map-tag" aria-hidden="true">Casa Manolo</span>
             <span class="map-open" data-i18n="mapHelp">Ver el mapa en grande en Google Maps</span>
           </a>
+          <div class="map-consent" id="map-consent" hidden>
+            <button class="map-load" id="map-load" type="button" data-i18n="mapLoad">Cargar mapa interactivo</button>
+            <span class="map-note" data-i18n="mapNote">Se carga desde Google Maps, que puede usar sus propias cookies.</span>
+          </div>
         </div>
         <p class="map-help"><a href="https://maps.google.com/?cid=4364279330712045302" rel="noopener" data-i18n="mapHelp">Ver el mapa en grande en Google Maps</a></p>
       </div>
@@ -378,13 +386,14 @@
     <p>Peña El Chusco</p>
     <p>C. Padre Lerchundi, 13 · 11550 Chipiona, Cádiz</p>
     <p><a href="tel:+34633612751">+34 633 61 27 51</a></p>
+    <p class="legal-links"><a href="legal.html#aviso-legal" data-i18n="legalNotice">Aviso legal</a><span aria-hidden="true"> · </span><a href="legal.html#privacidad" data-i18n="legalPrivacy">Privacidad</a><span aria-hidden="true"> · </span><a href="legal.html#cookies" data-i18n="legalCookies">Cookies</a></p>
   </div>
 </footer>
 
 <script>
 (function(){
   var T = {
-    es:{docTitle:"Casa Manolo · Peña El Chusco · Bar restaurante en Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar restaurante con patio en C. Padre Lerchundi 13, Chipiona (Cádiz).",
+    es:{legalNotice:"Aviso legal",legalPrivacy:"Privacidad",legalCookies:"Cookies",mapLoad:"Cargar mapa interactivo",mapNote:"Se carga desde Google Maps, que puede usar sus propias cookies.",docTitle:"Casa Manolo · Peña El Chusco · Bar restaurante en Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar restaurante con patio en C. Padre Lerchundi 13, Chipiona (Cádiz).",
       skip:"Saltar al contenido",lang:"Idioma",navLabel:"Principal",navCasa:"La casa",navHours:"Horario",navDir:"Cómo llegar",navRev:"Reseñas",
       heroEyebrow:"Bar restaurante · Chipiona",heroLead:"Cocina de siempre, un patio con encanto y exposiciones, en pleno centro de Chipiona.",heroCta:"Cómo llegar",
       factsLabel:"Datos rápidos",factRating:"4,5 / 5",factReviews:"1.105 reseñas en Google",factOpenVal:"13:00 y 20:30",factOpenLbl:"Apertura, jueves a domingo",factPrice:"Por persona",
@@ -396,7 +405,7 @@
       q2:"«La comida riquísima y los precios acordes.»",
       q3:"«Buen ambiente, buen trato, buena comida y, sobre todo, muy buena atención.»",
       guest:"Cliente",via:"Google",revMore:"Leer todas las reseñas en Google"},
-    en:{docTitle:"Casa Manolo · Peña El Chusco · Bar & restaurant in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar & restaurant with a patio at C. Padre Lerchundi 13, Chipiona (Cádiz), Spain.",
+    en:{legalNotice:"Legal notice",legalPrivacy:"Privacy",legalCookies:"Cookies",mapLoad:"Load interactive map",mapNote:"It loads from Google Maps, which may set its own cookies.",docTitle:"Casa Manolo · Peña El Chusco · Bar & restaurant in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar & restaurant with a patio at C. Padre Lerchundi 13, Chipiona (Cádiz), Spain.",
       skip:"Skip to content",lang:"Language",navLabel:"Main",navCasa:"The house",navHours:"Opening hours",navDir:"Getting here",navRev:"Reviews",
       heroEyebrow:"Bar & restaurant · Chipiona",heroLead:"Traditional cooking, a charming patio and exhibitions, right in the centre of Chipiona.",heroCta:"Getting here",
       factsLabel:"Key facts",factRating:"4.5 / 5",factReviews:"1,105 Google reviews",factOpenVal:"13:00 & 20:30",factOpenLbl:"Opening, Thursday to Sunday",factPrice:"Per person",
@@ -408,7 +417,7 @@
       q2:"“Delicious food and fair prices.”",
       q3:"“Good atmosphere, friendly staff, good food and, above all, very good service.”",
       guest:"Guest",via:"Google · translated from Spanish",revMore:"Read all reviews on Google"},
-    fr:{docTitle:"Casa Manolo · Peña El Chusco · Bar-restaurant à Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar-restaurant avec patio, C. Padre Lerchundi 13, Chipiona (Cadix).",
+    fr:{legalNotice:"Mentions légales",legalPrivacy:"Confidentialité",legalCookies:"Cookies",mapLoad:"Afficher la carte interactive",mapNote:"Elle est chargée depuis Google Maps, qui peut déposer ses propres cookies.",docTitle:"Casa Manolo · Peña El Chusco · Bar-restaurant à Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar-restaurant avec patio, C. Padre Lerchundi 13, Chipiona (Cadix).",
       skip:"Aller au contenu",lang:"Langue",navLabel:"Principale",navCasa:"La maison",navHours:"Horaires",navDir:"Accès",navRev:"Avis",
       heroEyebrow:"Bar-restaurant · Chipiona",heroLead:"Une cuisine traditionnelle, un patio plein de charme et des expositions, en plein centre de Chipiona.",heroCta:"Comment venir",
       factsLabel:"En bref",factRating:"4,5 / 5",factReviews:"1 105 avis sur Google",factOpenVal:"13 h et 20 h 30",factOpenLbl:"Ouverture, du jeudi au dimanche",factPrice:"Par personne",
@@ -420,7 +429,7 @@
       q2:"« Une cuisine délicieuse et des prix raisonnables. »",
       q3:"« Bonne ambiance, bon accueil, bonne cuisine et, surtout, un très bon service. »",
       guest:"Client",via:"Google · traduit de l’espagnol",revMore:"Lire tous les avis sur Google"},
-    de:{docTitle:"Casa Manolo · Peña El Chusco · Bar & Restaurant in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar & Restaurant mit Innenhof, C. Padre Lerchundi 13, Chipiona (Cádiz).",
+    de:{legalNotice:"Impressum",legalPrivacy:"Datenschutz",legalCookies:"Cookies",mapLoad:"Interaktive Karte laden",mapNote:"Sie wird von Google Maps geladen, das eigene Cookies setzen kann.",docTitle:"Casa Manolo · Peña El Chusco · Bar & Restaurant in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar & Restaurant mit Innenhof, C. Padre Lerchundi 13, Chipiona (Cádiz).",
       skip:"Zum Inhalt springen",lang:"Sprache",navLabel:"Hauptmenü",navCasa:"Das Haus",navHours:"Öffnungszeiten",navDir:"Anfahrt",navRev:"Bewertungen",
       heroEyebrow:"Bar & Restaurant · Chipiona",heroLead:"Traditionelle Küche, ein charmanter Innenhof und Ausstellungen, mitten im Zentrum von Chipiona.",heroCta:"Anfahrt",
       factsLabel:"Auf einen Blick",factRating:"4,5 / 5",factReviews:"1.105 Google-Bewertungen",factOpenVal:"13:00 & 20:30",factOpenLbl:"Öffnung, Donnerstag bis Sonntag",factPrice:"Pro Person",
@@ -432,7 +441,7 @@
       q2:"„Sehr leckeres Essen und angemessene Preise.“",
       q3:"„Gute Stimmung, freundlicher Umgang, gutes Essen und vor allem sehr guter Service.“",
       guest:"Gast",via:"Google · aus dem Spanischen übersetzt",revMore:"Alle Bewertungen auf Google lesen"},
-    it:{docTitle:"Casa Manolo · Peña El Chusco · Bar ristorante a Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar ristorante con patio in C. Padre Lerchundi 13, Chipiona (Cadice).",
+    it:{legalNotice:"Note legali",legalPrivacy:"Privacy",legalCookies:"Cookie",mapLoad:"Carica la mappa interattiva",mapNote:"Viene caricata da Google Maps, che può usare i propri cookie.",docTitle:"Casa Manolo · Peña El Chusco · Bar ristorante a Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar ristorante con patio in C. Padre Lerchundi 13, Chipiona (Cadice).",
       skip:"Vai al contenuto",lang:"Lingua",navLabel:"Principale",navCasa:"La casa",navHours:"Orari",navDir:"Come arrivare",navRev:"Recensioni",
       heroEyebrow:"Bar ristorante · Chipiona",heroLead:"Cucina tradizionale, un patio incantevole e mostre, nel pieno centro di Chipiona.",heroCta:"Come arrivare",
       factsLabel:"In breve",factRating:"4,5 / 5",factReviews:"1.105 recensioni su Google",factOpenVal:"13:00 e 20:30",factOpenLbl:"Apertura, da giovedì a domenica",factPrice:"A persona",
@@ -444,7 +453,7 @@
       q2:"«Cibo buonissimo e prezzi giusti.»",
       q3:"«Bell’ambiente, trattamento cordiale, buon cibo e soprattutto un servizio ottimo.»",
       guest:"Cliente",via:"Google · tradotto dallo spagnolo",revMore:"Leggi tutte le recensioni su Google"},
-    pt:{docTitle:"Casa Manolo · Peña El Chusco · Bar restaurante em Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar restaurante com pátio na C. Padre Lerchundi 13, Chipiona (Cádis).",
+    pt:{legalNotice:"Aviso legal",legalPrivacy:"Privacidade",legalCookies:"Cookies",mapLoad:"Carregar mapa interativo",mapNote:"É carregado a partir do Google Maps, que pode usar os seus próprios cookies.",docTitle:"Casa Manolo · Peña El Chusco · Bar restaurante em Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar restaurante com pátio na C. Padre Lerchundi 13, Chipiona (Cádis).",
       skip:"Saltar para o conteúdo",lang:"Idioma",navLabel:"Principal",navCasa:"A casa",navHours:"Horário",navDir:"Como chegar",navRev:"Avaliações",
       heroEyebrow:"Bar restaurante · Chipiona",heroLead:"Cozinha tradicional, um pátio encantador e exposições, em pleno centro de Chipiona.",heroCta:"Como chegar",
       factsLabel:"Em resumo",factRating:"4,5 / 5",factReviews:"1105 avaliações no Google",factOpenVal:"13:00 e 20:30",factOpenLbl:"Abertura, de quinta a domingo",factPrice:"Por pessoa",
@@ -456,7 +465,7 @@
       q2:"«A comida é deliciosa e os preços são justos.»",
       q3:"«Bom ambiente, boa simpatia, boa comida e, sobretudo, muito bom atendimento.»",
       guest:"Cliente",via:"Google · traduzido do espanhol",revMore:"Ler todas as avaliações no Google"},
-    nl:{docTitle:"Casa Manolo · Peña El Chusco · Bar-restaurant in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar-restaurant met patio, C. Padre Lerchundi 13, Chipiona (Cádiz).",
+    nl:{legalNotice:"Juridische informatie",legalPrivacy:"Privacy",legalCookies:"Cookies",mapLoad:"Interactieve kaart laden",mapNote:"Deze wordt geladen via Google Maps, dat eigen cookies kan plaatsen.",docTitle:"Casa Manolo · Peña El Chusco · Bar-restaurant in Chipiona",docDesc:"Casa Manolo, Peña El Chusco. Bar-restaurant met patio, C. Padre Lerchundi 13, Chipiona (Cádiz).",
       skip:"Naar de inhoud",lang:"Taal",navLabel:"Hoofdmenu",navCasa:"Het huis",navHours:"Openingstijden",navDir:"Route",navRev:"Recensies",
       heroEyebrow:"Bar-restaurant · Chipiona",heroLead:"Traditionele keuken, een sfeervolle patio en exposities, midden in het centrum van Chipiona.",heroCta:"Route",
       factsLabel:"In het kort",factRating:"4,5 / 5",factReviews:"1.105 Google-recensies",factOpenVal:"13:00 & 20:30",factOpenLbl:"Open, donderdag t/m zondag",factPrice:"Per persoon",
@@ -551,6 +560,15 @@
     var h = location.hostname;
     var blocked = /(^|\.)claude\.ai$|claudeusercontent\.com$|anthropic/.test(h) || location.origin === 'null' && location.protocol !== 'file:';
     if(blocked) return;
+    /* Google Maps usa cookies de terceros: el mapa solo se carga cuando la persona lo pide (y se recuerda en este navegador). */
+    var consent = document.getElementById('map-consent'), loadBtn = document.getElementById('map-load');
+    var ok = false; try{ ok = localStorage.getItem('cm-map') === '1'; }catch(e){}
+    if(ok){ loadMap(); }
+    else if(consent && loadBtn){
+      consent.hidden = false;
+      loadBtn.addEventListener('click', function(){ try{ localStorage.setItem('cm-map','1'); }catch(e){} loadMap(); });
+    }
+    function loadMap(){
     var f = document.createElement('iframe');
     f.className='map'; f.loading='lazy'; f.allowFullscreen=true; f.referrerPolicy='no-referrer-when-downgrade';
     f.title = (document.querySelector('.map-img')||{}).alt || 'Mapa';
@@ -571,6 +589,7 @@
         }, 350);
       });
       mapRO.observe(mf);
+    }
     }
   })();
 })();
