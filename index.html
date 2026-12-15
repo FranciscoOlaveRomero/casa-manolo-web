@@ -533,6 +533,18 @@
     function fallback(){ if(f.parentNode){ f.remove(); mf.classList.remove('live'); } }
     document.addEventListener('securitypolicyviolation', function(e){ if(/google/.test(e.blockedURI||'') || /frame/.test(e.violatedDirective||'')) fallback(); });
     mf.appendChild(f); mf.classList.add('live');
+    /* Google Maps no se redibuja solo si la caja cambia de tamaño (girar el móvil, cambiar el ancho de la ventana): se recarga el mapa al nuevo tamaño. */
+    var lastW = mf.clientWidth, lastH = mf.clientHeight, t;
+    if (window.ResizeObserver) {
+      var mapRO = new ResizeObserver(function(){
+        clearTimeout(t);
+        t = setTimeout(function(){
+          var w = mf.clientWidth, h = mf.clientHeight;
+          if (Math.abs(w-lastW) > 24 || Math.abs(h-lastH) > 24) { lastW = w; lastH = h; if (f.parentNode) f.src = f.src; }
+        }, 350);
+      });
+      mapRO.observe(mf);
+    }
   })();
 })();
 </script>
