@@ -7,6 +7,9 @@
 <title>Casa Manolo · Peña El Chusco · Taberna en Chipiona</title>
 <meta name="claude:search" content="Web de una taberna en Chipiona con horario, mapa de cómo llegar y reseñas de clientes. Diseño elegante en verde oscuro, dorado y crema, con selector de idioma con banderas. Página de restaurante o bar, sitio web de hostelería.">
 <meta name="description" content="Casa Manolo, Peña El Chusco. Taberna con patio en C. Padre Lerchundi 13, Chipiona (Cádiz).">
+<link rel="icon" type="image/png" sizes="32x32" href="img/logo-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/logo-64.png">
+<link rel="apple-touch-icon" href="img/logo-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -152,6 +155,11 @@
   .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
   .phone{margin:-1rem 0 2rem;font-size:1.05rem;color:var(--muted)}
   .phone a{font-family:var(--serif);font-size:1.45rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);white-space:nowrap}
+  .logo{display:inline-flex;align-items:center;gap:.6rem}
+  .logo-mark{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(201,164,92,.6)}
+  .hero-logo{display:block;width:150px;height:150px;margin:0 auto 1.5rem;border-radius:50%;box-shadow:0 0 0 2px rgba(201,164,92,.7),0 12px 40px rgba(0,0,0,.5)}
+  .foot-logo{margin-bottom:1rem}.foot-logo img{border-radius:50%;box-shadow:0 0 0 1px rgba(201,164,92,.6)}
+  @media (max-width:51.99rem){.hero-logo{width:110px;height:110px;margin-bottom:1.1rem}.logo-mark{width:34px;height:34px}}
   /* Selector de idioma */
   .lang{position:relative;order:2}
   #lang-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .85rem;background:rgba(20,32,27,.6);color:var(--cream);font:500 .85rem/1 var(--sans);letter-spacing:.06em;border:1px solid rgba(201,164,92,.7);border-radius:2px;cursor:pointer}
@@ -191,7 +199,7 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="#inicio">Casa Manolo</a>
+    <a class="logo" href="#inicio"><img class="logo-mark" src="img/logo-64.png" width="40" height="40" alt="">Casa Manolo</a>
     <div class="lang">
       <span id="lang-label" class="sr" data-i18n="lang">Idioma</span>
       <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lang-label lang-current">
@@ -219,6 +227,7 @@
       <img class="hero-bg" src="img/patio.jpg" alt="" fetchpriority="high">
     </picture>
     <div class="wrap">
+      <img class="hero-logo" src="img/logo-512.png" width="150" height="150" alt="Logotipo de Casa Manolo, Peña El Chusco, Chipiona">
       <p class="eyebrow" data-i18n="heroEyebrow">Taberna · Chipiona</p>
       <h1>Casa Manolo<span>Peña El Chusco</span></h1>
       <div class="ornament" aria-hidden="true">✦</div>
@@ -350,7 +359,7 @@
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#inicio">Casa Manolo</a>
+    <a class="logo foot-logo" href="#inicio"><img src="img/logo-192.png" width="96" height="96" alt="Logotipo de Casa Manolo, Peña El Chusco"></a>
     <p>Peña El Chusco</p>
     <p>C. Padre Lerchundi, 13 · 11550 Chipiona, Cádiz</p>
     <p><a href="tel:+34633612751">+34 633 61 27 51</a></p>
